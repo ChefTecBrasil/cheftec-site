@@ -554,7 +554,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
           <li>Instalação feita pela mesma equipe técnica</li>
           <li>Suporte e manutenção depois da compra</li>
         </ul>
-        <a class="btn btn-wa wa-link" href="#" data-msg="Olá! Gostaria de saber sobre a venda de equipamentos."><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Consultar equipamentos</a>
+        <a class="btn btn-wa wa-link" href="#" data-msg="Olá, CHEFTEC! Vim pelo site e tenho interesse em comprar um equipamento. Estou procurando: "><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Consultar equipamentos</a>
       </div>
       <div class="sales-art" aria-hidden="true">
         <svg class="gear-big" viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="none" stroke="currentColor" stroke-width="12" stroke-dasharray="8.9 6.4"/><circle cx="50" cy="50" r="29" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="10" fill="none" stroke="currentColor" stroke-width="3"/></svg>
@@ -596,7 +596,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 /* ---------- WhatsApp links ---------- */
 const WA = "5583993097113";
 document.querySelectorAll(".wa-link").forEach(a=>{
-  const msg = a.dataset.msg || "Olá, CHEFTEC! Gostaria de solicitar um orçamento.";
+  const msg = a.dataset.msg || "Olá, CHEFTEC! Vim pelo site e gostaria de um atendimento.\n\nEquipamento: \nO que está acontecendo: \nBairro/cidade: ";
   a.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
   a.target = "_blank"; a.rel = "noopener";
 });
@@ -852,7 +852,7 @@ const card = (e,i)=>`<article class="eq"><div class="eq-art"><span class="tag">$
 const cards = EQ.map(card).join("");
 document.getElementById("carTrack").innerHTML = cards + cards;
 document.querySelectorAll(".wa-link2").forEach(a=>{
-  a.href = `https://wa.me/${WA}?text=${encodeURIComponent("Olá, CHEFTEC! Vocês atendem o seguinte equipamento: ")}`;
+  a.href = `https://wa.me/${WA}?text=${encodeURIComponent("Olá, CHEFTEC! Vim pelo site. Vocês fazem manutenção neste equipamento: ")}`;
   a.target="_blank"; a.rel="noopener";
 });
 </script>
