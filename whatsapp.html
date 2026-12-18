@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CHEFTEC | Fale conosco no WhatsApp</title>
+<link rel="icon" type="image/png" href="/favicon-cheftec.png">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#050d1a;color:#e8eef5;font-family:system-ui,sans-serif;text-align:center}
+img{width:120px;height:auto}
+p{margin:20px 24px 26px;font-size:1.1rem}
+a{display:inline-block;padding:15px 26px;border-radius:10px;background:#25d366;color:#04210f;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <img src="/logo-cheftec-512.png" alt="CHEFTEC">
+  <p>Abrindo a conversa no WhatsApp...</p>
+  <a id="wa" href="https://wa.me/5583993097113">Abrir WhatsApp</a>
+</main>
+<script>
+// Para mudar a mensagem de quem vem do Instagram, edite só o texto abaixo.
+const mensagem = "Olá! Vim pelo Instagram e gostaria de mais informações sobre seus serviços e produtos.";
+const link = "https://wa.me/5583993097113?text=" + encodeURIComponent(mensagem);
+document.getElementById("wa").href = link;
+location.replace(link);
+</script>
+</body>
+</html>
