@@ -108,6 +108,8 @@ header.scrolled{background:rgba(6,16,31,.82);backdrop-filter:blur(14px);border-c
   background:linear-gradient(180deg,rgba(12,31,56,.55),rgba(5,13,26,.4));
   padding:10px 10px 0;
 }
+.stage-frame{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.stage-frame:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 .stage-frame .corner{position:absolute;width:14px;height:14px;border-color:var(--cyan);border-style:solid;opacity:.8}
 .corner.tl{top:-1px;left:-1px;border-width:2px 0 0 2px;border-top-left-radius:18px}
 .corner.tr{top:-1px;right:-1px;border-width:2px 2px 0 0;border-top-right-radius:18px}
@@ -154,34 +156,23 @@ section{position:relative}
 .sec-head p{color:var(--muted);font-size:1.08rem;max-width:480px;justify-self:end}
 
 .services{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.svc{background:var(--navy-900);padding:38px 30px 40px;position:relative;transition:background .3s}
+.svc{background:var(--navy-900);padding:22px 22px 24px;position:relative;transition:background .3s;display:grid;grid-template-columns:40px 1fr;gap:12px 14px;align-items:center;align-content:start}
 .svc:hover{background:var(--navy-800)}
-.svc .idx{font-family:"JetBrains Mono",Consolas,monospace;font-size:.72rem;color:var(--muted);letter-spacing:.1em}
-.svc .ico{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;margin:26px 0 24px;
-  background:rgba(39,184,224,.1);border:1px solid rgba(39,184,224,.3);color:var(--cyan-2)}
-.svc .ico svg{width:26px;height:26px}
-.svc h3{font-size:1.65rem;font-weight:700;text-transform:uppercase;margin-bottom:12px}
-.svc p{color:var(--muted);font-size:.98rem}
+.svc .ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(39,184,224,.1);border:1px solid rgba(39,184,224,.3);color:var(--cyan-2)}
+.svc .ico svg{width:21px;height:21px}
+.svc h3{font-size:1.3rem;font-weight:700;text-transform:uppercase}
+.svc p{color:var(--muted);font-size:.94rem;line-height:1.5;grid-column:1/-1}
 .svc::after{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--cyan);transition:width .4s}
 .svc:hover::after{width:100%}
 
 /* segmentos */
 .seg{background:linear-gradient(180deg,var(--navy-950),var(--navy-900));border-top:1px solid var(--line);overflow:hidden}
-.seg-list{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:70px}
-.seg-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(12,31,56,.45);transition:border-color .25s,background .25s}
-.seg-item:hover{border-color:rgba(39,184,224,.6);background:rgba(19,41,74,.6)}
-.seg-item .mini{width:74px;height:56px;flex:none;border-radius:10px;background:rgba(5,13,26,.7);display:grid;place-items:center;border:1px solid var(--line)}
-.seg-item .mini svg{width:66px;height:50px}
-.seg-item h4{font-size:1.02rem;font-weight:600;line-height:1.25;display:flex;gap:8px;align-items:flex-start}
-.seg-item h4::before{content:"";width:16px;height:16px;flex:none;margin-top:2px;border-radius:4px;background:var(--cyan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23051222' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
-.seg-item.more{grid-column:span 2;border-style:dashed;justify-content:space-between}
-.seg-item.more h4::before{background:none;content:"+";color:var(--cyan);font-size:1.4rem;line-height:.7;width:16px}
-.seg-item.more small{display:block;color:var(--muted);font-weight:400;font-size:.9rem}
-.seg-item.more .btn{padding:10px 16px;font-size:.88rem}
 
 .carousel{position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.car-track{display:flex;gap:22px;padding:8px 22px 8px 0;width:max-content;animation:marquee 80s linear infinite}
-.carousel:hover .car-track{animation-play-state:paused}
+.carousel{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.carousel.dragging{cursor:grabbing}
+.carousel:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.car-track{display:flex;gap:22px;padding:8px 0;width:max-content;will-change:transform}
 .eq{width:310px;flex:none;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--navy-900);transition:border-color .3s,transform .3s}
 .eq:hover{border-color:var(--cyan);transform:translateY(-5px)}
 .eq-art{height:200px;display:grid;place-items:center;position:relative;
@@ -208,26 +199,15 @@ section{position:relative}
 @keyframes wave{to{transform:translateY(2px)}}
 
 /* por que escolher */
-.why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.why-card{border:1px solid var(--line);border-radius:16px;padding:30px 28px;background:linear-gradient(180deg,rgba(19,41,74,.5),rgba(8,21,39,.3));display:flex;gap:18px;align-items:flex-start;transition:border-color .3s}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.why-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:linear-gradient(180deg,rgba(19,41,74,.5),rgba(8,21,39,.3));display:flex;gap:14px;align-items:flex-start;transition:border-color .3s}
 .why-card:hover{border-color:rgba(39,184,224,.6)}
-.why-card .ico{width:54px;height:54px;flex:none;border-radius:14px;display:grid;place-items:center;background:rgba(39,184,224,.1);border:1px solid rgba(39,184,224,.3);color:var(--cyan-2)}
-.why-card .ico svg{width:28px;height:28px}
-.why-card h3{font-family:"Barlow",system-ui,sans-serif;font-size:1.15rem;font-weight:600;line-height:1.35;margin-top:4px}
-.why-card p{color:var(--muted);font-size:.93rem;margin-top:6px}
-@media (max-width:1100px){.seg-list{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.seg-list,.why{grid-template-columns:1fr}.seg-item.more{grid-column:auto;flex-wrap:wrap}}
-
-/* process */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
-.step{position:relative;padding-top:34px}
-.step::before{content:"";position:absolute;top:8px;left:0;right:-24px;height:1px;background:var(--line)}
-.step:last-child::before{right:0}
-.step .dot{position:absolute;top:0;left:0;width:17px;height:17px;border-radius:50%;background:var(--navy-900);border:2px solid var(--cyan)}
-.step .dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--cyan)}
-.step b{font-family:"JetBrains Mono",Consolas,monospace;font-size:.75rem;color:var(--cyan-2);letter-spacing:.1em}
-.step h3{font-size:1.6rem;text-transform:uppercase;margin:8px 0 10px;font-weight:700}
-.step p{color:var(--muted);font-size:.97rem}
+.why-card .ico{width:40px;height:40px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(39,184,224,.1);border:1px solid rgba(39,184,224,.3);color:var(--cyan-2)}
+.why-card .ico svg{width:21px;height:21px}
+.why-card h3{font-family:"Barlow",system-ui,sans-serif;font-size:1.02rem;font-weight:600;line-height:1.3}
+.why-card p{color:var(--muted);font-size:.9rem;line-height:1.45;margin-top:4px}
+@media (max-width:1100px){.why{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.why{grid-template-columns:1fr}}
 
 /* sales */
 .sales{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--navy-800)}
@@ -264,10 +244,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 .ig-float{position:fixed;left:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%);box-shadow:0 10px 26px -8px rgba(214,36,159,.6);transition:transform .2s}
 .ig-float:hover{transform:scale(1.1)}
 .ig-float svg{width:28px;height:28px}
-.ig-head{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);color:var(--text);transition:border-color .2s,color .2s,background .2s}
-.ig-head:hover{color:#fff;border-color:transparent;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
-.ig-head svg{width:22px;height:22px}
-.nav-actions{display:flex;align-items:center;gap:10px}
 .wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;
   box-shadow:0 12px 30px -8px rgba(37,211,102,.6);transition:transform .2s}
 .wa-float:hover{transform:scale(1.08)}
@@ -280,23 +256,24 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
 
-@media (max-width:1100px){.nav-links{display:none}.services{grid-template-columns:1fr 1fr}.svc h3{font-size:1.5rem}}
+@media (max-width:1100px){.nav-links{display:none}.services{grid-template-columns:1fr 1fr}}
 @media (max-width:980px){
   .nav-links{display:none}
   .hero-grid,.dish-grid,.sales,.sec-head{grid-template-columns:1fr}
   .sec-head p{justify-self:start}
   .services{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:1fr 1fr;row-gap:40px}
-  .step::before{right:0}
   .signs{grid-template-columns:1fr}
   .dish .stage{position:relative;top:0}
   .sales-art{border-left:0;border-top:1px solid var(--line);min-height:280px}
   .sales-copy{padding:38px 28px}
   .hero{padding-top:110px}
+  .sec{padding:72px 0}
+  .sec-head{gap:18px;margin-bottom:34px}
 }
 @media (max-width:600px){
-  .services,.steps{grid-template-columns:1fr}
-  .nav .btn span{display:none}
+  .services{grid-template-columns:1fr}
+  .svc{padding:18px 18px 20px}
+  .eq{width:260px}.eq-art{height:165px}
   .wrap{padding:0 20px}
   .trust{gap:18px}
 }
@@ -388,14 +365,9 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
       <a href="#servicos">Serviços</a>
       <a href="#segmentos">Equipamentos</a>
       <a href="#porque">Por que a CHEFTEC</a>
-      <a href="#como">Como atendemos</a>
       <a href="#venda">Venda</a>
       <a href="#contato">Contato</a>
     </nav>
-    <div class="nav-actions">
-      <a class="ig-head" href="https://www.instagram.com/cheftec_cozinhas/" target="_blank" rel="noopener" aria-label="Instagram da CHEFTEC" title="@cheftec_cozinhas"><svg><use href="#i-ig"/></svg></a>
-      <a class="btn btn-wa wa-link" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg><span>Chamar no WhatsApp</span></a>
-    </div>
   </div>
 </header>
 
@@ -414,7 +386,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
       <h1 class="rv d1">Sua cozinha <em>não pode parar.</em></h1>
       <p class="lead rv d2">Manutenção, instalação e venda de equipamentos para restaurantes, hotéis e cozinhas industriais. <strong>Especialistas em lava-louças comerciais.</strong></p>
       <div class="hero-cta rv d3">
-        <a class="btn btn-wa wa-link" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Pedir orçamento no WhatsApp</a>
         <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
       </div>
       <div class="trust rv d3">
@@ -425,12 +396,12 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
     </div>
 
     <div class="stage rv d2">
-      <div class="stage-frame">
+      <div class="stage-frame" id="heroFrame" role="button" tabindex="0" aria-describedby="heroHint" aria-label="Lava-louças industrial: montar ou desmontar">
         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
         <div id="heroMachine"></div>
         <div class="stage-meta">
-          <span>Lava-louças de capota · vista explodida</span>
-          <span class="live">Diagnóstico</span>
+          <span>Lava-louças de capota</span>
+          <span class="live" id="heroHint" aria-live="polite">Clique para montar</span>
         </div>
       </div>
     </div>
@@ -456,25 +427,21 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
     </div>
     <div class="services">
       <article class="svc rv">
-        <span class="idx">/01</span>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L4.3 12.3l2.4-2.4a4 4 0 0 0 5-5L14 2.6z" transform="scale(.9) translate(1.3 1.3)"/></svg></div>
         <h3>Manutenção corretiva</h3>
         <p>Equipamento parou? Diagnóstico no local, troca de peças e teste completo antes de liberar a máquina.</p>
       </article>
       <article class="svc rv d1">
-        <span class="idx">/02</span>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2.5 2.5L16 12"/></svg></div>
         <h3>Manutenção preventiva</h3>
         <p>Revisões programadas para limpeza, ajustes e troca de itens de desgaste. Menos surpresa, mais vida útil.</p>
       </article>
       <article class="svc rv d2">
-        <span class="idx">/03</span>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg></div>
         <h3>Instalação</h3>
         <p>Instalação de equipamentos e cozinhas industriais com ligação hidráulica, elétrica e de gás feita do jeito certo.</p>
       </article>
       <article class="svc rv d3">
-        <span class="idx">/04</span>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
         <h3>Venda de equipamentos</h3>
         <p>Indicamos e fornecemos o equipamento certo para o volume da sua cozinha, com instalação inclusa.</p>
@@ -488,15 +455,13 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="eyebrow rv">Equipamentos que atendemos</span>
-        <h2 class="rv d1">Atendemos diversos segmentos</h2>
+        <h2 class="rv d1">Atendemos todos os tipos de equipamentos</h2>
       </div>
       <p class="rv d2">Da lavadora de louças ao forno combinado: manutenção, instalação e peças para os equipamentos que fazem a sua cozinha funcionar.</p>
     </div>
 
-    <div class="seg-list rv" id="segList"></div>
   </div>
-  <div class="carousel rv" aria-label="Equipamentos atendidos">
+  <div class="carousel rv" role="region" tabindex="0" aria-label="Equipamentos atendidos. Arraste para os lados ou use as setas.">
     <div class="car-track" id="carTrack"></div>
   </div>
 </section>
@@ -518,25 +483,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
       <div class="why-card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/><path d="M12 2v10"/></svg></div><div><h3>Equipamentos sempre funcionando e eficientes</h3><p>Preventiva em dia para evitar a parada que pega todo mundo de surpresa.</p></div></div>
       <div class="why-card rv d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></svg></div><div><h3>Instalação e suporte técnico ágil e confiável</h3><p>Atendimento rápido pelo WhatsApp e técnico que conhece o equipamento.</p></div></div>
       <div class="why-card rv d2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.9A4 4 0 0 1 7 6a5 5 0 0 1 10 0 4 4 0 0 1 1 7.9V20H6z"/><path d="M6 17h12"/></svg></div><div><h3>Soluções personalizadas para o seu espaço</h3><p>Cada cozinha tem seu fluxo. Indicamos o que faz sentido para a sua.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- COMO ATENDEMOS -->
-<section class="sec" id="como">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="eyebrow rv">Como atendemos</span>
-        <h2 class="rv d1">Simples do primeiro contato ao teste final</h2>
-      </div>
-      <p class="rv d2">Sem enrolação: você explica o problema, a gente vai até a cozinha e só começa o serviço depois que você aprova o orçamento.</p>
-    </div>
-    <div class="steps">
-      <div class="step rv"><i class="dot"></i><b>PASSO 01</b><h3>Chamado</h3><p>Mande uma mensagem no WhatsApp com o equipamento e o que está acontecendo. Foto ou vídeo ajuda.</p></div>
-      <div class="step rv d1"><i class="dot"></i><b>PASSO 02</b><h3>Diagnóstico</h3><p>Um técnico vai até o local e identifica a causa do defeito.</p></div>
-      <div class="step rv d2"><i class="dot"></i><b>PASSO 03</b><h3>Orçamento</h3><p>Você recebe o valor e o prazo antes de qualquer serviço ser feito.</p></div>
-      <div class="step rv d3"><i class="dot"></i><b>PASSO 04</b><h3>Reparo e teste</h3><p>Consertamos, testamos com a máquina em operação e deixamos a cozinha rodando.</p></div>
     </div>
   </div>
 </section>
@@ -686,7 +632,7 @@ function drops(p){
 }
 function buildMachine(host){
   const svgNS = "http://www.w3.org/2000/svg";
-  const order = ["body","pump","heater","arm2","rack","arm1","hood","panel"];
+  const order = ["pump","heater","body","arm2","rack","arm1","hood","panel"];
   let html = `<svg class="machine" viewBox="0 0 640 720" role="img" aria-label="Lava-louças industrial de capota em vista explodida">`;
   html += `<ellipse cx="320" cy="700" rx="230" ry="10" fill="rgba(0,0,0,.35)"/>`;
   order.forEach(id=>{
@@ -728,26 +674,19 @@ function buildMachine(host){
   };
 }
 
-const reduce = false;
-
-// hero: loops assemble → explode, hover keeps it open
+// hero: starts taken apart; each click assembles it or takes it apart again
 const hero = buildMachine(document.getElementById("heroMachine"));
-let heroP = 0, heroHover = false;
-hero.svg.addEventListener("mouseenter",()=>heroHover=true);
-hero.svg.addEventListener("mouseleave",()=>heroHover=false);
-const CYCLE = 9000;
-function schedule(t){
-  const c = t % CYCLE;
-  if(c<1200) return 0;
-  if(c<3000) return (c-1200)/1800;
-  if(c<6600) return 1;
-  if(c<8400) return 1-(c-6600)/1800;
-  return 0;
-}
-
+const heroFrame = document.getElementById("heroFrame"), heroHint = document.getElementById("heroHint");
+let heroOpen = true, heroP = 1, heroLast = performance.now();
+const toggleHero = ()=>{
+  heroOpen = !heroOpen;
+  heroHint.textContent = heroOpen ? "Clique para montar" : "Clique para desmontar";
+};
+heroFrame.addEventListener("click", toggleHero);
+heroFrame.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggleHero(); } });
 function frame(t){
-  const heroTarget = reduce ? 1 : (heroHover ? 1 : schedule(t));
-  heroP += (heroTarget-heroP)*(reduce?1:.12);
+  const step = Math.max(0, Math.min(50, t-heroLast))/1600; heroLast = t; // 1.6 s from end to end
+  heroP = heroOpen ? Math.min(1, heroP+step) : Math.max(0, heroP-step);
   hero.render(heroP, t);
   requestAnimationFrame(frame);
 }
@@ -843,18 +782,54 @@ const EQ = [
     <rect x="38" y="106" width="6" height="6" fill="#7d8a9c"/><rect x="116" y="106" width="6" height="6" fill="#7d8a9c"/>`}
 ];
 const svgWrap = s=>`<svg viewBox="0 0 160 120" aria-hidden="true">${s}</svg>`;
-const segList = document.getElementById("segList");
-segList.innerHTML = EQ.map(e=>`<div class="seg-item"><div class="mini">${svgWrap(e.svg)}</div><h4>${e.name}</h4></div>`).join("") +
-  `<div class="seg-item more"><h4><span>Demais equipamentos<small>Mediante consulta</small></span></h4>
-   <a class="btn btn-ghost wa-link2" href="#">Consultar</a></div>`;
 const card = (e,i)=>`<article class="eq"><div class="eq-art"><span class="tag">${String(i+1).padStart(2,"0")} · ${e.tag}</span>${svgWrap(e.svg)}</div>
   <div class="eq-body"><h3>${e.short}</h3><p>${e.desc}</p></div></article>`;
 const cards = EQ.map(card).join("");
-document.getElementById("carTrack").innerHTML = cards + cards;
-document.querySelectorAll(".wa-link2").forEach(a=>{
-  a.href = `https://wa.me/${WA}?text=${encodeURIComponent("Olá, CHEFTEC! Vim pelo site. Vocês fazem manutenção neste equipamento: ")}`;
-  a.target="_blank"; a.rel="noopener";
-});
+const track = document.getElementById("carTrack");
+track.innerHTML = cards + cards + cards; // copies make the loop seamless
+[...track.children].slice(EQ.length).forEach(el=>el.setAttribute("aria-hidden","true"));
+
+/* carousel: drifts by itself; drag moves it either way, holding stops it */
+(()=>{
+  const car = track.parentElement, AUTO = -0.025, REST = 2500; // px/ms, ms still after a touch
+  let x = 0, v = 0, drag = null, hover = false, restUntil = 0, last = performance.now(), loop = 1;
+  const measure = ()=>loop = track.children[EQ.length].offsetLeft - track.children[0].offsetLeft;
+  measure(); addEventListener("resize", measure);
+  car.addEventListener("pointerdown", e=>{
+    if(drag || e.button) return;
+    drag = {id:e.pointerId, x:e.clientX, t:e.timeStamp}; v = 0;
+    car.setPointerCapture(e.pointerId); car.classList.add("dragging");
+  });
+  car.addEventListener("pointermove", e=>{
+    if(!drag || e.pointerId!==drag.id) return;
+    const dx = e.clientX-drag.x, dt = Math.max(1, e.timeStamp-drag.t);
+    x += dx; v = .6*dx/dt + .4*v; drag.x = e.clientX; drag.t = e.timeStamp;
+  });
+  const end = e=>{
+    if(!drag || e.pointerId!==drag.id) return;
+    if(e.type!=="pointerup" || e.timeStamp-drag.t>80) v = 0; // held still before letting go
+    v = Math.max(-2.5, Math.min(2.5, v));
+    drag = null; restUntil = performance.now()+REST; car.classList.remove("dragging");
+  };
+  ["pointerup","pointercancel","lostpointercapture"].forEach(n=>car.addEventListener(n,end));
+  car.addEventListener("pointerenter", e=>{ if(e.pointerType==="mouse") hover = true; });
+  car.addEventListener("pointerleave", ()=>hover = false);
+  car.addEventListener("dragstart", e=>e.preventDefault());
+  car.addEventListener("keydown", e=>{
+    const d = {ArrowLeft:1, ArrowRight:-1}[e.key];
+    if(d){ e.preventDefault(); v = d*1; restUntil = performance.now()+REST; }
+  });
+  (function step(now){
+    const dt = Math.max(0, Math.min(50, now-last)); last = now;
+    if(!drag){
+      if(Math.abs(v)>.02){ x += v*dt; v *= Math.exp(-dt/325); restUntil = Math.max(restUntil, now+REST); }
+      else if(!hover && now>restUntil) x += AUTO*dt;
+    }
+    x = ((x%loop)-loop)%loop;
+    track.style.transform = `translate3d(${x}px,0,0)`;
+    requestAnimationFrame(step);
+  })(last);
+})();
 </script>
 </body>
 </html>
